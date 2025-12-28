@@ -25,9 +25,9 @@ function App() {
   return (
     <div style={{ height: '100vh', width: '100vw' }}>
       <SignedOut>
-        <div style={{ display: 'flex', height: '100vh', width: '100vw', fontFamily: 'Inter, sans-serif' }}>
+        <div className="login-container" style={{ display: 'flex', height: '100vh', width: '100vw', fontFamily: 'Inter, sans-serif' }}>
           {/* Left Side - Branding */}
-          <div style={{
+          <div className="login-branding" style={{
             flex: '1.2',
             background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)', // Light Blue/Grey Gradient
             display: 'flex',
@@ -82,25 +82,19 @@ function App() {
               </p>
             </div>
 
-            <div style={{
-              position: 'absolute',
-              bottom: '40px',
-              fontSize: '0.8rem',
-              color: '#777'
-            }}>
-              Powered by Advanced AI
-            </div>
+           
           </div>
 
           {/* Right Side - Login Form */}
-          <div style={{
+          <div className="login-form-container" style={{
             flex: '0.8',
             background: '#ffffff', // Pure white
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
             boxShadow: '-5px 0 20px rgba(0,0,0,0.05)',
-            zIndex: 3
+            zIndex: 3,
+            padding: '20px'
           }}>
             <SignIn
               appearance={{

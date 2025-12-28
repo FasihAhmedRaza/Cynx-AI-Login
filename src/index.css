@@ -1072,10 +1072,51 @@ body {
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
-  #root {
+  html, body {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
     height: 100dvh;
   }
 
+  #root {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Mobile Login Screen */
+  .login-container {
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+
+  .login-branding {
+    flex: 0 0 auto !important;
+    min-height: 35vh !important;
+    padding: 20px !important;
+  }
+
+  .login-branding h1 {
+    font-size: 2.5rem !important;
+  }
+
+  .login-branding p {
+    font-size: 1rem !important;
+  }
+
+  .login-branding img {
+    width: 80px !important;
+    height: 80px !important;
+    margin-bottom: 15px !important;
+  }
+
+  .login-form-container {
+    flex: 1 !important;
+    padding: 20px !important;
+    overflow-y: auto !important;
+  }
+
+  /* Mobile Sidebar */
   #sidebar {
     position: fixed;
     height: 100dvh;
@@ -1088,6 +1129,18 @@ body {
 
   #sidebar.open {
     transform: translateX(0);
+  }
+
+  /* Sidebar backdrop overlay for mobile */
+  #sidebar.open::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 280px;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
   }
 
   #chatbot-container {
@@ -1150,17 +1203,20 @@ body {
     border-top: 1px solid var(--border-color);
     position: relative;
     z-index: 10;
+    flex-shrink: 0;
   }
 
   .input-wrapper {
     padding: 0.5rem;
     gap: 0.5rem;
     border-radius: var(--radius-lg);
+    max-width: 100%;
   }
 
   .input-field {
-    font-size: 0.95rem;
+    font-size: 16px; /* Prevents zoom on iOS */
     padding: 0.4rem;
+    -webkit-appearance: none;
   }
 
   .input-bottom-row {
@@ -1176,6 +1232,7 @@ body {
     gap: 0.5rem;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    flex-wrap: nowrap;
   }
 
   .input-tools-left::-webkit-scrollbar {
@@ -1187,19 +1244,24 @@ body {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    gap: 0.5rem;
   }
 
   .send-btn {
     flex: 1;
     justify-content: center;
-    padding: 0.6rem;
+    padding: 0.7rem;
+    font-size: 0.95rem;
+    min-height: 44px; /* Touch target size */
   }
 
   .tool-btn {
-    padding: 0.6rem;
+    padding: 0.7rem;
     background: var(--surface-color);
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-sm);
+    min-width: 44px; /* Touch target size */
+    min-height: 44px;
   }
 
   .chat-image {
@@ -1207,17 +1269,19 @@ body {
   }
 
   .image-actions {
-    grid-template-columns: repeat(4, auto);
-    width: fit-content;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
     gap: 0.5rem;
   }
 
   .action-btn {
-    padding: 0.5rem;
+    padding: 0.7rem;
     font-size: 0.75rem;
     justify-content: center;
-    min-width: 36px;
-    height: 36px;
+    min-width: 44px; /* Touch target size */
+    min-height: 44px;
+    flex: 1;
   }
 
   .action-btn span {
@@ -1233,6 +1297,168 @@ body {
     margin-top: 0.4rem;
     width: 18px;
     height: 18px;
+  }
+
+  /* Modal improvements for mobile */
+  .modal-content {
+    width: 95%;
+    max-width: 95vw;
+    padding: 1.5rem;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .lightbox-image {
+    max-width: 90vw;
+    max-height: 70vh;
+  }
+
+  .lightbox-controls {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .control-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  /* Aspect ratio and resolution selectors */
+  .aspect-select {
+    font-size: 14px;
+    padding: 0.6rem;
+    min-height: 44px;
+  }
+
+  /* Message bubbles */
+  .message-bubble {
+    padding: 0.875rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Sidebar improvements */
+  .sidebar-content {
+    padding: 0.75rem;
+  }
+
+  .menu-category {
+    padding: 0.875rem;
+    font-size: 0.9rem;
+  }
+
+  .dropdown-content {
+    gap: 0.75rem;
+    padding: 0.75rem 0.5rem 0.75rem 1.5rem;
+  }
+
+  .dropdown-item {
+    padding: 0.75rem;
+  }
+
+  /* Icon buttons touch targets */
+  .icon-btn {
+    padding: 0.6rem;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Header adjustments */
+  .header-right {
+    gap: 0.25rem;
+  }
+
+  /* Preview thumbnails */
+  .preview-thumb {
+    width: 70px;
+    height: 70px;
+  }
+
+  /* Ensure proper scrolling behavior */
+  #chatbot-container {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #chat-messages {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Small mobile devices (phones in portrait) */
+@media (max-width: 480px) {
+  .welcome-title {
+    font-size: 1.75rem;
+  }
+
+  .welcome-subtitle {
+    font-size: 1.1rem;
+  }
+
+  #chat-messages {
+    padding: 0.75rem;
+  }
+
+  .message {
+    max-width: 95%;
+  }
+
+  .chat-image {
+    max-width: 150px;
+  }
+
+  .sidebar-logo img {
+    height: 70px;
+  }
+
+  #sidebar {
+    width: 260px;
+  }
+
+  #sidebar.open::before {
+    left: 260px;
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-width: 768px) and (orientation: landscape) {
+  .login-branding {
+    min-height: 40vh !important;
+    padding: 15px !important;
+  }
+
+  .login-branding h1 {
+    font-size: 2rem !important;
+  }
+
+  .login-branding img {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  #chat-header {
+    height: 48px;
+    padding: 0 0.75rem;
+  }
+
+  #chat-messages {
+    padding: 0.75rem;
+  }
+
+  #chat-input-container {
+    padding: 0.5rem;
+  }
+
+  .welcome-title {
+    font-size: 1.75rem;
+    margin-top: 1rem;
+  }
+
+  .welcome-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
   }
 }
 
